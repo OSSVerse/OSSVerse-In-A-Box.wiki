@@ -13,11 +13,12 @@ This guide details the steps to set up an instance of OSSVerse marketplace that 
 1. Docker
 2. Node.js and npm (or yarn)
 
-### Set up Instructions
-****1. Clone Beckn-ONIX****
+
+### Beckn Network Setup
+Use Beckn-ONIX to set up the key network components like Beckn Gateway, Beckn Registry, Seller Side Protocol (Beckn Provider Platform)
 <br>git clone https://github.com/beckn/beckn-onix
 <br>Use code with caution. Follow the user manual within the repository for local installation instructions.
- 
+
 > ****Important Notes:****
 * Public Key Consistency: Ensure the public key generated during BAP and BPP setup is consistent across the BAP, BPP configuration files, and the registry. This prevents unauthorized access errors (401). You can find the public key in the BAP configuration file.
  
@@ -28,7 +29,8 @@ This guide details the steps to set up an instance of OSSVerse marketplace that 
 * Webhook URL: The BPP server only accepts the base URL of the seller app. Beckn-ONIX doesn't handle routing. Therefore the seller app needs a handler to route API requests based on the action specified in the request. For example, route search requests to the seller app's search API and select requests to the seller app's select API.
 * Container Restart: Any changes to the protocol server or registry require restarting their respective containers.
  
-2. BIAP BAP Client Configuration (application.yml):
+#### Buyer App
+BIAP BAP Client Configuration (application.yml):
 <br>Protocol Service URL: Set protocol_service.url to the appropriate machine IP and port (usually 9002):
 YAML
  
@@ -54,7 +56,7 @@ Bash
  
 Use code with caution.
  
-3. BIAP BAP Protocol Configuration (application.yml):
+### BAP Protocol Server Configuration (application.yml):
  
 BAP URI:
  
@@ -66,7 +68,7 @@ context:
  
 Use code with caution.
  
-4. Registry Configuration:
+### Beckn Registry Configuration:
  
     Login to the registry container and navigate to network_participants -> bap.
     Update the bap-protocol-server URL.
@@ -78,7 +80,7 @@ docker restart <registry-container-name>
  
 Use code with caution.
  
-5. Gateway Restart:
+### Beckn Gateway Restart:
  
 Restart the Gateway container:
 Bash
@@ -87,7 +89,7 @@ docker restart <gateway-container-name>
  
 Use code with caution.
  
-6. Seller App:
+### OASP Seller App
  
 Start the seller app using docker-compose:
 Bash
@@ -100,7 +102,7 @@ Running Locally:
  
 To run everything locally, create a Docker network in your docker-compose.yml file and ensure all containers are part of the network.
  
-7. BPP Client Docker:
+### BPP Client
  
     Access the BPP client container:
  
@@ -112,9 +114,9 @@ Use code with caution.
  
     Update the Webhook URL in config/default.yml to point to the seller app's IP.
  
-8. BIAP BAP Storefront UI Configuration
+### OSSVerse Marketplace Storefront UI 
  
-8.1. UI Configuration:
+<br>UI Configuration:
  
 Update the middleware configuration URL in packages/theme/middleware.config.js:
 JavaScript
@@ -134,7 +136,7 @@ Firebase Authentication Setup:
     Enable Firebase Authentication and Google sign-in in the Firebase console.
     Update the Firebase configuration in nuxt.config.js and firebase-auth-sw.js with your project's details.
  
-8.2. Starting the UI
+<br>Starting the UI
  
     Install Node.js version 14.18.1 and run nvm install v14.18.1.
     Install dependencies: yarn install.
