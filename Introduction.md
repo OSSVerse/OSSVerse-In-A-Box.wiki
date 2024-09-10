@@ -17,4 +17,4 @@ Key components in the order of forward transaction flow
 ## Architecture
 OSSVerse adopts the Beckn open network concept and the protocols to establish the decentralized marketplace. OSSVerse-in-a-box leverages Beckn-ONIX (Beckn Open Network In a Box) to set up the key Beckn protocol components required to establish the open network.
 
-
+![OSSVerse-in-a-box Components](https://github.com/OSSVerse/OSSVerse-in-a-Box/tree/main/docs/images/component-diagram.png)
