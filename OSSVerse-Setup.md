@@ -28,8 +28,30 @@ Use Beckn-ONIX to set up the key network components like Beckn Gateway, Beckn Re
  
 * Webhook URL: The BPP server only accepts the base URL of the seller app. Beckn-ONIX doesn't handle routing. Therefore the seller app needs a handler to route API requests based on the action specified in the request. For example, route search requests to the seller app's search API and select requests to the seller app's select API.
 * Container Restart: Any changes to the protocol server or registry require restarting their respective containers.
+
+
+#### Beckn Registry
  
-#### Buyer App
+    Login to the registry container and navigate to network_participants -> bap.
+    Update the bap-protocol-server URL.
+    Restart the registry container:
+ 
+Bash
+ 
+docker restart <registry-container-name>
+ 
+Use code with caution.
+ 
+#### Beckn Gateway
+ 
+Restart the Gateway container:
+Bash
+ 
+docker restart <gateway-container-name>
+ 
+Use code with caution.
+
+### Buyer App
 BIAP BAP Client Configuration (application.yml):
 <br>Protocol Service URL: Set protocol_service.url to the appropriate machine IP and port (usually 9002):
 YAML
@@ -67,28 +89,7 @@ context:
   bap_uri: <machine_ip>:9002/protocol/v1
  
 Use code with caution.
- 
-### Beckn Registry Configuration:
- 
-    Login to the registry container and navigate to network_participants -> bap.
-    Update the bap-protocol-server URL.
-    Restart the registry container:
- 
-Bash
- 
-docker restart <registry-container-name>
- 
-Use code with caution.
- 
-### Beckn Gateway Restart:
- 
-Restart the Gateway container:
-Bash
- 
-docker restart <gateway-container-name>
- 
-Use code with caution.
- 
+  
 ### OASP Seller App
  
 Start the seller app using docker-compose:
