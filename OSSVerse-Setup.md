@@ -14,32 +14,22 @@ This guide details the steps to set up an instance of OSSVerse marketplace that 
 2. Node.js and npm (or yarn)
 
 ### Set up Instructions
-1. Clone Beckn-ONIX
+****1. Clone Beckn-ONIX****
 <br>git clone https://github.com/beckn/beckn-onix
 <br>Use code with caution. Follow the user manual within the repository for local installation instructions.
  
-**** Important Notes:
-Public Key Consistency: Ensure the public key generated during BAP and BPP setup is consistent across the BAP, BPP configuration files, and the registry. This prevents unauthorized access errors (401).
-        You can find the public key in the BAP configuration file:
-    Bash
+> ****Important Notes:****
+* Public Key Consistency: Ensure the public key generated during BAP and BPP setup is consistent across the BAP, BPP configuration files, and the registry. This prevents unauthorized access errors (401). You can find the public key in the BAP configuration file.
  
     docker exec -it bap-client /bin/sh
     cd config
     vi default.yml  # Public key is located here
  
-    Use code with caution.
- 
-    Webhook URL: The BPP server only accepts the base URL of the seller app. Beckn-ONIX doesn't handle routing. Therefore:
-        The seller app needs a handler to route API requests based on the action specified in the request.
-            For example, route search requests to the seller app's search API and select requests to the seller app's select API.
- 
-    Container Restarts: Any changes to the protocol server or registry require restarting their respective containers.
+* Webhook URL: The BPP server only accepts the base URL of the seller app. Beckn-ONIX doesn't handle routing. Therefore the seller app needs a handler to route API requests based on the action specified in the request. For example, route search requests to the seller app's search API and select requests to the seller app's select API.
+* Container Restart: Any changes to the protocol server or registry require restarting their respective containers.
  
 2. BIAP BAP Client Configuration (application.yml):
- 
-Protocol Service URL:
- 
-Set protocol_service.url to the appropriate machine IP and port (usually 9002):
+<br>Protocol Service URL: Set protocol_service.url to the appropriate machine IP and port (usually 9002):
 YAML
  
 protocol_service:
